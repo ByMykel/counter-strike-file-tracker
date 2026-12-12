@@ -1,0 +1,57 @@
+# Counter-Strike File Tracker
+
+> Counter-Strike 2 game files, parsed to JSON.
+
+- Docs: https://bymykel.github.io/counter-strike-file-tracker/
+- Source: https://github.com/ByMykel/counter-strike-file-tracker
+
+## items_game.json
+
+The data of every item in the game. It's around 12 MB. Everything is inside the `items_game` key.
+
+https://raw.githubusercontent.com/ByMykel/counter-strike-file-tracker/main/static/items_game.json
+
+## Languages
+
+The texts of the game, with one file per language. Each one is between 5 and 9 MB. The texts are in `lang.Tokens`.
+
+https://raw.githubusercontent.com/ByMykel/counter-strike-file-tracker/main/static/csgo_{language}.json
+
+- Bulgarian: `csgo_bulgarian.json`
+- Chinese (Simplified): `csgo_schinese.json`
+- Chinese (Traditional): `csgo_tchinese.json`
+- Czech: `csgo_czech.json`
+- Danish: `csgo_danish.json`
+- Dutch: `csgo_dutch.json`
+- English: `csgo_english.json`
+- Finnish: `csgo_finnish.json`
+- French: `csgo_french.json`
+- German: `csgo_german.json`
+- Greek: `csgo_greek.json`
+- Hungarian: `csgo_hungarian.json`
+- Italian: `csgo_italian.json`
+- Japanese: `csgo_japanese.json`
+- Korean: `csgo_koreana.json`
+- Norwegian: `csgo_norwegian.json`
+- Polish: `csgo_polish.json`
+- Portuguese: `csgo_portuguese.json`
+- Portuguese (Brazil): `csgo_brazilian.json`
+- Romanian: `csgo_romanian.json`
+- Russian: `csgo_russian.json`
+- Spanish: `csgo_spanish.json`
+- Spanish (Latin America): `csgo_latam.json`
+- Swedish: `csgo_swedish.json`
+- Thai: `csgo_thai.json`
+- Turkish: `csgo_turkish.json`
+- Ukrainian: `csgo_ukrainian.json`
+- Vietnamese: `csgo_vietnamese.json`
+
+There is also `csgo_schinese_pw.json`, with the texts that are different in the Chinese version of the game (Perfect World).
+
+## How it works
+
+1. A workflow asks Steam for the manifest ID of the game a few times a day. It can take some hours to get a new version.
+2. If it changed, it downloads `pak01_dir.vpk` with `steam-user`, and then only the archives with `scripts/items/items_game.txt` and `resource/csgo_{language}.txt`.
+3. The files are extracted with `vpk` and converted from Valve's KeyValues format to JSON with `@node-steam/vdf`. Numbers are converted too, so `"007"` is `7`. If a section is repeated, it's merged into one.
+4. The files are saved in `static` and committed with the manifest ID as the message.
+5. It starts the update of counter-strike-image-tracker (https://bymykel.github.io/counter-strike-image-tracker/llms.txt) and CSGO-API (https://bymykel.github.io/CSGO-API/llms.txt).

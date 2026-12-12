@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>How it works · Counter-Strike File Tracker</title>
+        <meta name="description" content="How the files get from the game to this repo." />
+        <link rel="icon" href="favicon.ico" sizes="48x48" />
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://bymykel.github.io/counter-strike-file-tracker/how-it-works.html" />
+        <meta property="og:title" content="How it works · Counter-Strike File Tracker" />
+        <meta property="og:description" content="How the files get from the game to this repo." />
+        <meta name="twitter:card" content="summary" />
+
+        <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <a class="skip" href="#content">Skip to content</a>
+
+        <header class="topbar">
+            <button type="button" class="copy" id="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            </button>
+        </header>
+        <div class="scrim" id="scrim"></div>
+
+        <div class="layout">
+            <aside class="sidebar" id="sidebar">
+
+                <nav aria-label="Documentation">
+                    <div class="nav-group">
+                        <p class="nav-title">Overview</p>
+                        <ul>
+                            <li><a class="nav-link" href="index.html"><span>Quick start</span></a></li>
+                            <li><a class="nav-link" href="how-it-works.html" aria-current="page"><span>How it works</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-group">
+                        <p class="nav-title">Other repos</p>
+                        <ul>
+                            <li><a class="nav-link" href="https://bymykel.github.io/counter-strike-image-tracker/" target="_blank" rel="noopener"><span>Image Tracker</span></a></li>
+                            <li><a class="nav-link" href="https://bymykel.github.io/CSGO-API/" target="_blank" rel="noopener"><span>CSGO-API</span></a></li>
+                        </ul>
+                    </div>
+                    <hr class="nav-sep" />
+                    <ul class="nav-extra">
+                        <li><a class="nav-link" href="https://github.com/ByMykel/counter-strike-file-tracker" target="_blank" rel="noopener"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.67 0 8.2c0 3.63 2.29 6.7 5.47 7.78.4.07.55-.17.55-.39 0-.19-.01-.84-.01-1.53-2.01.38-2.53-.5-2.69-.96-.09-.24-.48-.96-.82-1.16-.28-.15-.68-.53-.01-.54.63-.01 1.08.59 1.23.84.72 1.24 1.87.89 2.33.68.07-.53.28-.89.51-1.1-1.78-.2-3.64-.91-3.64-4.05 0-.89.31-1.63.82-2.2-.08-.21-.36-1.05.08-2.17 0 0 .67-.22 2.2.84.64-.18 1.32-.28 2-.28.68 0 1.36.09 2 .28 1.53-1.07 2.2-.84 2.2-.84.44 1.13.16 1.97.08 2.17.51.57.82 1.3.82 2.2 0 3.15-1.87 3.84-3.65 4.05.29.26.54.75.54 1.52 0 1.1-.01 1.98-.01 2.26 0 .22.15.47.55.39C13.71 14.9 16 11.82 16 8.2 16 3.67 12.42 0 8 0"/></svg>GitHub</span></a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main id="content">
+                <h1>How it works</h1>
+                <p class="subtitle">How the files get from the game to this repo.</p>
+                <h2 id="new-versions">New versions</h2>
+                <p>A <a href="https://github.com/ByMykel/counter-strike-file-tracker/blob/main/.github/workflows/workflow.yml">workflow</a> asks Steam for the manifest ID of the game, which changes with every version. If it's the same as the one in <a href="https://github.com/ByMykel/counter-strike-file-tracker/blob/main/static/manifestId.txt"><code>manifestId.txt</code></a>, it stops there.</p>
+                <p>It's scheduled every 15 minutes during Valve's working hours, but GitHub skips most of those runs and it ends up running a few times a day. It can take some hours to get a new version.</p>
+
+                <h2 id="downloading">Downloading the files</h2>
+                <p>The game files are split into hundreds of <code>pak01_XXX.vpk</code> archives. <code>pak01_dir.vpk</code> is the index that says which archive has each file, so the <a href="https://github.com/ByMykel/counter-strike-file-tracker/blob/main/index.js">script</a> downloads it first with <a href="https://github.com/DoctorMcKay/node-steam-user"><code>steam-user</code></a>, and then only the archives with the files it needs:</p>
+                <div class="code-block"><div class="code-head"><span class="code-label">Game files</span><button type="button" class="copy" aria-label="Copy code"></button></div><pre><code>resource/csgo_{language}.txt
+scripts/items/items_game.txt</code></pre></div>
+
+                <h2 id="parsing">Parsing them</h2>
+                <p>The files are extracted from the archives with <a href="https://www.npmjs.com/package/vpk"><code>vpk</code></a>. They're in Valve's <a href="https://developer.valvesoftware.com/wiki/KeyValues">KeyValues</a> format, and <a href="https://www.npmjs.com/package/@node-steam/vdf"><code>@node-steam/vdf</code></a> converts them to JSON:</p>
+                <div class="code-block"><div class="code-head"><span class="code-label">items_game.txt</span><button type="button" class="copy" aria-label="Copy code"></button></div><pre><code>"1200"
+{
+    "name"             "Name Tag"
+    "prefab"           "valve csgo_tool"
+    "item_name"        "#CSGO_Tool_Name_Tag"
+    "image_inventory"  "econ/tools/tag"
+}</code></pre></div>
+                <div class="code-block"><div class="code-head"><span class="code-label">items_game.json</span><button type="button" class="copy" aria-label="Copy code"></button></div><pre><code><span class="t-key">"1200"</span>: {
+    <span class="t-key">"name"</span>: <span class="t-str">"Name Tag"</span>,
+    <span class="t-key">"prefab"</span>: <span class="t-str">"valve csgo_tool"</span>,
+    <span class="t-key">"item_name"</span>: <span class="t-str">"#CSGO_Tool_Name_Tag"</span>,
+    <span class="t-key">"image_inventory"</span>: <span class="t-str">"econ/tools/tag"</span>
+}</code></pre></div>
+                <p>Numbers are converted too, so <code>"007"</code> is <code>7</code>. If a section is repeated, it's merged into one.</p>
+                <p>After that, the workflow saves the files in <a href="https://github.com/ByMykel/counter-strike-file-tracker/tree/main/static"><code>static</code></a> and commits them with the manifest ID as the message.</p>
+
+                <h2 id="other-repos">Other repos</h2>
+                <p>A new version also starts the update of the other repos:</p>
+                <ol>
+                    <li><a href="https://bymykel.github.io/counter-strike-image-tracker/">counter-strike-image-tracker</a> gets the new item images</li>
+                    <li><a href="https://bymykel.github.io/CSGO-API/">CSGO-API</a> updates the item data with both</li>
+                </ol>
+            </main>
+
+            <aside class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ul>
+                    <li><a href="#new-versions">New versions</a></li>
+                    <li><a href="#downloading">Downloading the files</a></li>
+                    <li><a href="#parsing">Parsing them</a></li>
+                    <li><a href="#other-repos">Other repos</a></li>
+                </ul>
+            </aside>
+        </div>
+
+        <script src="docs.js"></script>
+    </body>
+</html>
