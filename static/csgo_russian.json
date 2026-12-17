@@ -33183,7 +33183,7 @@
             "SFUI_MapGroupSelect": "ВЫБРАТЬ ТИП КАРТЫ",
             "SFUI_MapGroupSelectPrefer": "ПРЕДПОЧИТАЕМАЯ ГРУППА КАРТ",
             "SFUI_MapSelectCompWarning": "Играя в соревновательном режиме, вы соглашаетесь на полный матч, который может продлиться до 90 минут. Вы получите временную блокировку, если преждевременно покинете принятый матч.",
-            "SFUI_AcceptAgreement": "Подключаясь к официальным серверам Counter-Strike, вы соглашаетесь с <span class=\\\"TextSpan\\\">принципами честной игры в Counter-Strike.</span>",
+            "SFUI_AcceptAgreement": "Подключаясь к официальным серверам Counter-Strike, вы соглашаетесь с <span class=\\\"TextSpan\\\">принципами честной игры в Counter-Strike</span>.",
             "SFUI_AcceptAgreementLink": "Прочитать принципы.",
             "SFUI_MapSelectTourOfDutyDesc": "Вам требуется пропуск операции «Феникс», чтобы играть на официальных серверах с этими картами!",
             "SFUI_MapSelectTourOfDutyDescPhoenix": "Вам требуется пропуск операции «Феникс», чтобы играть на официальных серверах с этими картами!",

@@ -43704,7 +43704,7 @@
             "major_store_checkout_use_tokens_tooltip_fx": "Dépensez vos jetons contre des items.",
             "major_store_checkout_use_tokens_tooltip_souvenir": "Utilisez vos jetons pour convertir votre item en souvenir.<br><br><b>Protection de prix</b><br>Si le prix d'un sticker en or sur l'item récupéré diminue de 25 jetons ou plus dans les vingt-quatre heures, la différence sera automatiquement remboursée sur votre solde de jetons 7 jours plus tard.",
             "major_store_checkout_use_tokens_tooltip_souvenir_fx": "Dépensez des jetons pour convertir votre item en Souvenir.",
-            "major_store_checkout_activate_tokens_tooltip": "Activez vos jetons pour ajouter des fonds à votre solde.<br><br>Après leur activation, les jetons ne sont plus remboursables.",
+            "major_store_checkout_activate_tokens_tooltip": "Activez vos jetons pour les ajouter à votre solde.<br><br>Après leur activation, les jetons ne sont plus remboursables.",
             "major_store_checkout_purchase_tokens_tooltip100": "Achetez un minimum de 100 jetons supplémentaires pour finaliser la transaction.<br><br>La moitié des recettes provenant de la vente de jetons est reversée aux pros et aux organisations participantes.",
             "major_store_checkout_purchase_tokens_tooltip": "Achetez des  jetons supplémentaires pour finaliser la transaction.<br><br>La moitié des recettes provenant de la vente de jetons est reversée aux pros et aux organisations participantes.",
             "major_store_checkout_not_enough_tokens": "Vous avez besoin de plus de jetons pour finaliser la transaction.",
