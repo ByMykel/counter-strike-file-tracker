@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>path { stroke: #111; } @media (prefers-color-scheme: dark) { path { stroke: #fff; } }</style>
-  <path d="M10 28L22 4" stroke-width="5" fill="none" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g transform="translate(32 32) scale(1.16) translate(-32 -32)">
+    <path d="M32 6l24 12v28L32 58 8 46V18z" fill="#2b2b2b"/>
+    <path d="M32 6l24 12-24 12L8 18z" fill="#6a6a6a"/>
+    <path d="M32 30l24-12v28L32 58z" fill="#3d3d3d"/>
+    <path d="M13 27l8 4v10l-8-4z" fill="#f26b1d"/>
+  </g>
+  <circle cx="49" cy="49" r="13" fill="#5885a2"/>
+  <g transform="translate(40 40) scale(.75)" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.75 9.776c.112-.017.227-.026.344-.026h15.812c.117 0 .232.009.344.026m-16.5 0a2.25 2.25 0 0 0-1.883 2.542l.857 6a2.25 2.25 0 0 0 2.227 1.932H19.05a2.25 2.25 0 0 0 2.227-1.932l.857-6a2.25 2.25 0 0 0-1.883-2.542m-16.5 0V6A2.25 2.25 0 0 1 6 3.75h3.879a1.5 1.5 0 0 1 1.06.44l2.122 2.12a1.5 1.5 0 0 0 1.06.44H18A2.25 2.25 0 0 1 20.25 9v.776"/>
+  </g>
 </svg>
