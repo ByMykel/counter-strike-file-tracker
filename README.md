@@ -44,4 +44,4 @@ When there is a new version of the game, a workflow downloads the files from Ste
 
 ## License
 
-[MIT](LICENSE). Not affiliated with Valve. Counter-Strike and its files belong to Valve Corporation.
+[MIT](LICENSE). Not affiliated with Valve. Counter-Strike is a trademark of Valve Corporation. All game content, including names, images and data, belongs to Valve or its respective owners.
