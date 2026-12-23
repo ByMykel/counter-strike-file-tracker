@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "docs": "npx --yes github:ByMykel/littledocs build docs"
+  },
   "dependencies": {
     "@node-steam/vdf": "^2.2.0",
     "steam-user": "^5.3.0",
