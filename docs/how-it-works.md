@@ -12,7 +12,7 @@ A [workflow](https://github.com/ByMykel/counter-strike-file-tracker/blob/main/.g
 
 ## Downloading the files {#downloading}
 
-The game files are split into hundreds of `pak01_XXX.vpk` archives. `pak01_dir.vpk` is the index that says which archive has each file, so [`steam-game-files`](https://github.com/ByMykel/steam-game-files) downloads it first, and then only the parts of the archives with the files that [`index.ts`](https://github.com/ByMykel/counter-strike-file-tracker/blob/main/index.ts) asks for:
+The game files are split into hundreds of `pak01_XXX.vpk` archives. `pak01_dir.vpk` is the index that says which archive has each file, so [`steam-game-files`](https://github.com/ByMykel/steam-game-files) downloads it first, and then only the parts of the archives with the files that [`download-files.ts`](https://github.com/ByMykel/counter-strike-file-tracker/blob/main/download-files.ts) asks for:
 
 ```txt Game files
 resource/csgo_{language}.txt

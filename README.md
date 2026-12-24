@@ -4,7 +4,7 @@
 
 Counter-Strike 2 game files, parsed to JSON.
 
-[Docs](https://bymykel.com/counter-strike-file-tracker/) · [Report an issue](https://github.com/ByMykel/counter-strike-file-tracker/issues)
+[Docs](https://bymykel.com/counter-strike-file-tracker/)
 
 </div>
 
