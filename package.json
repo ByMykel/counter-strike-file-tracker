@@ -1,10 +1,11 @@
 {
-  "scripts": {
-    "docs": "npx --yes github:ByMykel/littledocs build docs"
-  },
-  "dependencies": {
-    "@node-steam/vdf": "^2.2.0",
-    "steam-user": "^5.3.0",
-    "vpk": "^0.2.0"
-  }
+    "name": "counter-strike-file-tracker",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "docs": "npx --yes github:ByMykel/littledocs build docs"
+    },
+    "dependencies": {
+        "steam-game-files": "github:ByMykel/steam-game-files"
+    }
 }

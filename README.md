@@ -4,13 +4,13 @@
 
 Counter-Strike 2 game files, parsed to JSON.
 
-[Docs](https://bymykel.github.io/counter-strike-file-tracker/) · [Report an issue](https://github.com/ByMykel/counter-strike-file-tracker/issues)
+[Docs](https://bymykel.com/counter-strike-file-tracker/) · [Report an issue](https://github.com/ByMykel/counter-strike-file-tracker/issues)
 
 </div>
 
 ## items_game.json
 
-The data of every item in the game. It's around 12 MB.
+The data of every item in the game. It's around 7 MB.
 
 ```
 https://raw.githubusercontent.com/ByMykel/counter-strike-file-tracker/main/static/items_game.json
@@ -18,7 +18,7 @@ https://raw.githubusercontent.com/ByMykel/counter-strike-file-tracker/main/stati
 
 ## Languages
 
-The texts of the game, with one file per language. Each one is between 5 and 9 MB.
+The texts of the game, with one file per language. Each one is between 4 and 8 MB.
 
 ```
 https://raw.githubusercontent.com/ByMykel/counter-strike-file-tracker/main/static/csgo_{language}.json
@@ -38,9 +38,9 @@ There is also [csgo_schinese_pw.json](https://raw.githubusercontent.com/ByMykel/
 
 ## How it works
 
-When there is a new version of the game, a workflow downloads the files from Steam with [`steam-user`](https://github.com/DoctorMcKay/node-steam-user), extracts them with [`vpk`](https://www.npmjs.com/package/vpk) and converts them from Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValues) format to JSON with [`@node-steam/vdf`](https://www.npmjs.com/package/@node-steam/vdf).
+When there is a new version of the game, a workflow downloads the files from Steam and converts them from Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValues) format to JSON, with [`steam-game-files`](https://github.com/ByMykel/steam-game-files).
 
-[How it works](https://bymykel.github.io/counter-strike-file-tracker/how-it-works.html) explains the whole process. The script is based on [csfloat/cs-files](https://github.com/csfloat/cs-files).
+[How it works](https://bymykel.com/counter-strike-file-tracker/how-it-works.html) explains the whole process. The first version was based on [csfloat/cs-files](https://github.com/csfloat/cs-files).
 
 ## License
 

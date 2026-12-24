@@ -2,18 +2,18 @@
 
 > Counter-Strike 2 game files, parsed to JSON.
 
-- Docs: https://bymykel.github.io/counter-strike-file-tracker/
+- Docs: https://bymykel.com/counter-strike-file-tracker/
 - Source: https://github.com/ByMykel/counter-strike-file-tracker
 
 ## items_game.json
 
-The data of every item in the game. It's around 12 MB. Everything is inside the `items_game` key.
+The data of every item in the game. It's around 7 MB. Everything is inside the `items_game` key.
 
 https://raw.githubusercontent.com/ByMykel/counter-strike-file-tracker/main/static/items_game.json
 
 ## Languages
 
-The texts of the game, with one file per language. Each one is between 5 and 9 MB. The texts are in `lang.Tokens`.
+The texts of the game, with one file per language. Each one is between 4 and 8 MB. The texts are in `lang.Tokens`.
 
 https://raw.githubusercontent.com/ByMykel/counter-strike-file-tracker/main/static/csgo_{language}.json
 
@@ -51,7 +51,7 @@ There is also `csgo_schinese_pw.json`, with the texts that are different in the 
 ## How it works
 
 1. A workflow asks Steam for the manifest ID of the game a few times a day. It can take some hours to get a new version.
-2. If it changed, it downloads `pak01_dir.vpk` with `steam-user`, and then only the archives with `scripts/items/items_game.txt` and `resource/csgo_{language}.txt`.
-3. The files are extracted with `vpk` and converted from Valve's KeyValues format to JSON with `@node-steam/vdf`. Numbers are converted too, so `"007"` is `7`. If a section is repeated, it's merged into one.
+2. If it changed, it downloads `pak01_dir.vpk` with `steam-game-files` (https://github.com/ByMykel/steam-game-files), and then only the parts of the archives with `scripts/items/items_game.txt` and `resource/csgo_{language}.txt`.
+3. The files are extracted and converted from Valve's KeyValues format to JSON. Numbers are converted too, so `"007"` is `7`. If a section is repeated, it's merged into one.
 4. The files are saved in `static` and committed with the manifest ID as the message.
-5. It starts the update of counter-strike-image-tracker (https://bymykel.github.io/counter-strike-image-tracker/llms.txt) and CSGO-API (https://bymykel.github.io/CSGO-API/llms.txt).
+5. It starts the update of counter-strike-image-tracker (https://bymykel.com/counter-strike-image-tracker/llms.txt) and CSGO-API (https://bymykel.com/CSGO-API/llms.txt).

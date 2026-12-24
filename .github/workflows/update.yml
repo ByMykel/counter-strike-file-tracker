@@ -1,0 +1,53 @@
+name: Update game files
+
+on:
+  schedule:
+    # Every 15 min, Mon-Fri, 16:00-03:00 UTC (covers both PST/PDT working hours)
+    - cron: "*/15 16-23 * * 1-5"
+    - cron: "*/15 0-3 * * 2-6" # early UTC hours = still previous day in PT (Tue-Sat UTC = Mon-Fri PT evening)
+    # Once an hour on weekends as a safety net
+    - cron: "0 16-23 * * 0,6"
+    - cron: "0 0-3 * * 0,1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download game files
+        run: |
+          node index.ts
+          echo "MANIFEST_ID=$(cat static/manifestId.txt)" >> "$GITHUB_ENV"
+        env:
+          STEAM_USERNAME: ${{ secrets.USERNAME }}
+          STEAM_PASSWORD: ${{ secrets.PASSWORD }}
+
+      - name: Commit changes
+        id: commit
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "manifest ${{ env.MANIFEST_ID }}"
+
+      - name: Update counter-strike-image-tracker
+        if: steps.commit.outputs.changes_detected == 'true'
+        run: gh api repos/ByMykel/counter-strike-image-tracker/dispatches -f event_type=game-files-updated
+        env:
+          GH_TOKEN: ${{ secrets.PAT_TOKEN }}

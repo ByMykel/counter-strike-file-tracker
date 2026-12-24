@@ -5,7 +5,7 @@ description: Counter-Strike 2 game files, parsed to JSON.
 
 ## items_game.json {#items-game}
 
-The data of every item in the game. It's around 12 MB.
+The data of every item in the game. It's around 7 MB.
 
 ```txt URL
 https://raw.githubusercontent.com/ByMykel/counter-strike-file-tracker/main/static/items_game.json
@@ -13,7 +13,7 @@ https://raw.githubusercontent.com/ByMykel/counter-strike-file-tracker/main/stati
 
 ## Languages {#languages}
 
-The texts of the game, with one file per language. Each one is between 5 and 9 MB.
+The texts of the game, with one file per language. Each one is between 4 and 8 MB.
 
 ```txt URL
 https://raw.githubusercontent.com/ByMykel/counter-strike-file-tracker/main/static/csgo_{language}.json
