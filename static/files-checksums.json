@@ -1,0 +1,39 @@
+{
+    "version": "2937179926468589707",
+    "madeWith": {
+        "library": "0.1.0",
+        "indent": 0
+    },
+    "files": {
+        "scripts/items/items_game.txt": "1c204203",
+        "resource/csgo_brazilian.txt": "0e969886",
+        "resource/csgo_bulgarian.txt": "27ba9032",
+        "resource/csgo_czech.txt": "724e41ce",
+        "resource/csgo_danish.txt": "2f791227",
+        "resource/csgo_dutch.txt": "77827414",
+        "resource/csgo_english.txt": "04487d49",
+        "resource/csgo_finnish.txt": "9ca5e673",
+        "resource/csgo_french.txt": "866f7c06",
+        "resource/csgo_german.txt": "7bccb9f8",
+        "resource/csgo_greek.txt": "c90f91b2",
+        "resource/csgo_hungarian.txt": "62f5cae3",
+        "resource/csgo_italian.txt": "093579f0",
+        "resource/csgo_japanese.txt": "db288000",
+        "resource/csgo_koreana.txt": "ec9c614b",
+        "resource/csgo_latam.txt": "ea27ccdc",
+        "resource/csgo_norwegian.txt": "98071b12",
+        "resource/csgo_polish.txt": "b2fdff0b",
+        "resource/csgo_portuguese.txt": "b9e41cd7",
+        "resource/csgo_romanian.txt": "c63c75b8",
+        "resource/csgo_russian.txt": "70eb004e",
+        "resource/csgo_schinese.txt": "70ee5574",
+        "resource/csgo_schinese_pw.txt": "83fe268a",
+        "resource/csgo_spanish.txt": "1209aadd",
+        "resource/csgo_swedish.txt": "f55b6898",
+        "resource/csgo_tchinese.txt": "deae9d14",
+        "resource/csgo_thai.txt": "8b016a6a",
+        "resource/csgo_turkish.txt": "1b64b021",
+        "resource/csgo_ukrainian.txt": "30536fd4",
+        "resource/csgo_vietnamese.txt": "a17981d0"
+    }
+}
