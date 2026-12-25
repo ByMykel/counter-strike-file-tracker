@@ -44,7 +44,7 @@ jobs:
         id: commit
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          commit_message: "manifest ${{ env.MANIFEST_ID }}"
+          commit_message: "chore: update game files (manifest ${{ env.MANIFEST_ID }})"
 
       - name: Update counter-strike-image-tracker
         if: steps.commit.outputs.changes_detected == 'true'

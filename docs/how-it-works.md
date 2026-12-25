@@ -44,7 +44,7 @@ They're in Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValue
 
 Numbers are converted too, so `"007"` is `7`. If a section is repeated, it's merged into one.
 
-After that, the workflow saves the files in [`static`](https://github.com/ByMykel/counter-strike-file-tracker/tree/main/static) and commits them with the manifest ID as the message.
+After that, the workflow saves the files in [`static`](https://github.com/ByMykel/counter-strike-file-tracker/tree/main/static) and commits them as `chore: update game files (manifest <id>)`.
 
 ## Other repos {#other-repos}
 

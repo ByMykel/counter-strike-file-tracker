@@ -53,5 +53,5 @@ There is also `csgo_schinese_pw.json`, with the texts that are different in the 
 1. A workflow asks Steam for the manifest ID of the game a few times a day. It can take some hours to get a new version.
 2. If it changed, it downloads `pak01_dir.vpk` with `steam-game-files` (https://github.com/ByMykel/steam-game-files), and then only the parts of the archives with `scripts/items/items_game.txt` and `resource/csgo_{language}.txt`.
 3. The files are extracted and converted from Valve's KeyValues format to JSON. Numbers are converted too, so `"007"` is `7`. If a section is repeated, it's merged into one.
-4. The files are saved in `static` and committed with the manifest ID as the message.
+4. The files are saved in `static` and committed as `chore: update game files (manifest <id>)`.
 5. It starts the update of counter-strike-image-tracker (https://bymykel.com/counter-strike-image-tracker/llms.txt) and CSGO-API (https://bymykel.com/CSGO-API/llms.txt).
